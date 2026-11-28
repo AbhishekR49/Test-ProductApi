@@ -1,0 +1,21 @@
+require("dotenv").config();
+const app = require("./src/app");
+const connectDB = require("./src/config/db");
+const cacheInstance = require('./src/config/redis');
+
+
+connectDB();
+
+cacheInstance.on("connect",()=>{
+  console.log("Redis is connected");
+});
+
+cacheInstance.on("error",(err)=>{
+  console.log("Redis error", err);
+});
+
+let port = process.env.PORT || 4000;
+
+app.listen(port, () => {
+  console.log(`server is running on port ${port}`);
+});
